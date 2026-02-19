@@ -62,3 +62,49 @@ tabContentItemsParent.onclick = (event) => {
         })
     }
 }
+
+//CONVERTER
+
+const someInput = document.querySelector('#som');
+const usdInput = document.querySelector('#usd');
+const eurInput = document.querySelector('#eur');
+
+const converter = (element, target) => {
+    element.oninput = () => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('GET', '../data/converter.json');
+        xhr.setRequestHeader('Content-type', 'application/json');
+        xhr.send();
+
+        xhr.onload = () => {
+            const data = JSON.parse(xhr.response);
+            if (element.id === 'som') {
+                target.value = (element.value / data.usd).toFixed(2);
+                eur.value = (element.value / data.eur).toFixed(2);
+
+            }
+
+            if (element.id === 'usd') {
+                target.value = (element.value * data.usd).toFixed(2);
+                eur.value = ((element.value * data.usd) / data.eur).toFixed(2);
+
+            }
+
+            if (element.id === 'eur') {
+                som.value = (element.value * data.eur).toFixed(2);
+                usd.value = ((element.value * data.eur) / data.usd).toFixed(2);
+            }
+
+           if (element.value === '') {
+                som.value = '';
+                usd.value = '';
+                eur.value = '';
+            }
+        }
+    }
+}
+
+converter(someInput, usdInput,eurInput);
+converter(usdInput, someInput,eurInput);
+converter(eurInput, someInput,usdInput);
+
