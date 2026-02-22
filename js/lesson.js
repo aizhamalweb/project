@@ -108,3 +108,52 @@ converter(someInput, usdInput,eurInput);
 converter(usdInput, someInput,eurInput);
 converter(eurInput, someInput,usdInput);
 
+
+//CARD SWITCHER
+
+const card = document.querySelector('.card');
+const btnNext = document.querySelector('#btn-next');
+const btnPrev = document.querySelector('#btn-prev');
+
+let cardId = 1;
+const maxCardId = 200;
+
+const getCard = () => {
+    fetch(`https://jsonplaceholder.typicode.com/todos/${cardId}`)
+        .then(response => response.json())
+        .then(data => {
+            const {title, id, completed} = data
+            const completedTitle = completed ? 'yes' : 'no'
+            const completedColor = completed ? 'green' : 'red'
+
+            card.innerHTML = `
+                <p>${title}</p>
+                <p style="color: ${completedColor}">
+                    ${completedTitle}
+                </p>
+                <span>${id}</span>
+            `
+        })
+}
+
+getCard();
+
+btnNext.onclick = () => {
+    cardId++
+    if (cardId > maxCardId) {
+        cardId = 1
+    }
+    getCard();
+}
+
+btnPrev.onclick = () => {
+    cardId--
+    if (cardId < 1) {
+        cardId = maxCardId
+    }
+    getCard();
+}
+
+fetch(`https://jsonplaceholder.typicode.com/posts`)
+    .then(response => response.json())
+    .then(data => console.log(data));
